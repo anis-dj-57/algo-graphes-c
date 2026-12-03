@@ -1,0 +1,6 @@
+# Sécurité contre d'éventuels fichiers compilés ou système
+*.o
+*.exe
+*.out
+Debug/
+Thumbs.db

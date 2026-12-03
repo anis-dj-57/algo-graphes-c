@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Index of /algo-graphes-c</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16px;
+      margin: 16px 20px;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    a {
+      color: #0000ee;
+    }
+
+    a:visited {
+      color: #551a8b;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin: 0 0 18px 0;
+      font-weight: bold;
+    }
+
+    table {
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th {
+      text-align: left;
+      font-weight: bold;
+      padding: 4px 16px 6px 4px;
+      border-bottom: 1px solid #888888;
+    }
+
+    td {
+      padding: 3px 16px 3px 4px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    td.desc {
+      white-space: normal;
+      max-width: 560px;
+    }
+
+    td.icon {
+      padding-right: 6px;
+      width: 20px;
+      text-align: center;
+    }
+
+    tbody tr:first-child td {
+      padding-top: 8px;
+    }
+
+    tbody tr:last-child td {
+      padding-bottom: 10px;
+      border-bottom: 1px solid #888888;
+    }
+
+    address {
+      margin-top: 10px;
+      font-style: italic;
+      font-size: 0.95em;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #181a1b;
+        color: #e8e6e3;
+      }
+
+      a {
+        color: #3391ff;
+      }
+
+      a:visited {
+        color: #8ab4f8;
+      }
+
+      th,
+      tbody tr:last-child td {
+        border-bottom-color: #666666;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="path-title">Index of /algo-graphes-c</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody id="listing"></tbody>
+  </table>
+
+  <address>
+    Anis Djouder &mdash; L3 Informatique, Universit&eacute; Paris Cit&eacute; &middot;
+    <a href="https://github.com/anis-dj-57/algo-graphes-c" target="_blank" rel="noopener">github.com/anis-dj-57/algo-graphes-c</a>
+  </address>
+
+  <script>
+    const GITHUB_REPO = "https://github.com/anis-dj-57/algo-graphes-c";
+
+    const ROOT_ITEMS = [
+      {
+        id: "TP0",
+        name: "TP0/",
+        type: "Directory",
+        desc: "Des Listes aux Graphes (listes doublement cha\u00een\u00e9es, arbres binaires/k-aires, graphes valu\u00e9s)"
+      },
+      {
+        id: "TP1",
+        name: "TP1/",
+        type: "Directory",
+        desc: "Matrice d'Adjacence (int **A) et Coloration de Welsh-Powell (cas optimal et biparti pi\u00e8ge)"
+      },
+      {
+        id: "TP2",
+        name: "TP2/",
+        type: "Directory",
+        desc: "Suite de Welsh-Powell (carte d'Europe), complexit\u00e9 empirique et parcours d'arbres binaires"
+      },
+      {
+        id: "TP3",
+        name: "TP3/",
+        type: "Directory",
+        desc: "Listes cha\u00een\u00e9es (arbres k-aires, graphnimp) et matrice d'adjacence lin\u00e9aris\u00e9e 1D (int *A)"
+      },
+      {
+        id: "TP4",
+        name: "TP4/",
+        type: "Directory",
+        desc: "Correction de code IA sur le tas (N = 10 000) et complexit\u00e9 multi-\u00e9chelle sur Erd\u0151s-R\u00e9nyi"
+      }
+    ];
+
+    const TP_CONTENTS = {
+      TP0: {
+        codeFiles: "liste.h/.c, arbre.h/.c, graphe.h/.c, maListe.c, Makefile",
+        pdfDesc: "Compte-rendu LaTeX du TP0",
+        readmeDesc: "Architecture, compilation (Eclipse / Makefile) et commandes d'ex\u00e9cution"
+      },
+      TP1: {
+        codeFiles: "graph.h/.c, main.c, Makefile",
+        pdfDesc: "Compte-rendu LaTeX du TP1",
+        readmeDesc: "Architecture, compilation, tests (--optimal / --sous-optimal) et export DOT"
+      },
+      TP2: {
+        codeFiles: "graph.h/.c, arbre.h/.c, main.c, Makefile",
+        pdfDesc: "Compte-rendu LaTeX du TP2",
+        readmeDesc: "Architecture, carte d'Europe, simulation de complexit\u00e9 et arbre binaire"
+      },
+      TP3: {
+        codeFiles: "arbre.h/.c, graphnimp.h/.c, graph.h/.c, main.c, Makefile",
+        pdfDesc: "Compte-rendu LaTeX du TP3",
+        readmeDesc: "Architecture, structures cha\u00een\u00e9es (Q1) et matrice lin\u00e9aris\u00e9e 1D (Q2)"
+      },
+      TP4: {
+        codeFiles: "graph.h/.c, main.c, Makefile",
+        pdfDesc: "Compte-rendu LaTeX du TP4",
+        readmeDesc: "Architecture, benchmark multi-\u00e9chelle (N = 10 \u00e0 10 000) et mesures UNIX time"
+      }
+    };
+
+    function createRow(icon, label, href, type, desc, external) {
+      const tr = document.createElement("tr");
+
+      const tdIcon = document.createElement("td");
+      tdIcon.className = "icon";
+      tdIcon.textContent = icon;
+
+      const tdName = document.createElement("td");
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = label;
+      if (external) {
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+      tdName.appendChild(a);
+
+      const tdType = document.createElement("td");
+      tdType.textContent = type;
+
+      const tdDesc = document.createElement("td");
+      tdDesc.className = "desc";
+      tdDesc.textContent = desc;
+
+      tr.append(tdIcon, tdName, tdType, tdDesc);
+      return tr;
+    }
+
+    function render() {
+      const tp = window.location.hash.replace("#", "");
+      const title = document.getElementById("path-title");
+      const tbody = document.getElementById("listing");
+      tbody.innerHTML = "";
+
+      if (TP_CONTENTS[tp]) {
+        const info = TP_CONTENTS[tp];
+        document.title = `Index of /algo-graphes-c/${tp}`;
+        title.textContent = `Index of /algo-graphes-c/${tp}`;
+
+        tbody.appendChild(createRow("\u21A9", "Parent Directory", "#", "-", "Retour \u00e0 la racine", false));
+        tbody.appendChild(createRow(
+          "\uD83D\uDCC1",
+          `Code ${tp}/`,
+          `${GITHUB_REPO}/tree/main/${tp}/Code%20${tp}`,
+          "GitHub",
+          info.codeFiles,
+          true
+        ));
+        tbody.appendChild(createRow(
+          "\uD83D\uDCC4",
+          `Compte-Rendu ${tp}.pdf`,
+          `${tp}/Compte-Rendu%20${tp}.pdf`,
+          "PDF",
+          info.pdfDesc,
+          false
+        ));
+        tbody.appendChild(createRow(
+          "\uD83D\uDCC4",
+          "README.txt",
+          `${tp}/README.txt`,
+          "Text",
+          info.readmeDesc,
+          false
+        ));
+      } else {
+        document.title = "Index of /algo-graphes-c";
+        title.textContent = "Index of /algo-graphes-c";
+
+        tbody.appendChild(createRow(
+          "\u21A9",
+          "Parent Directory",
+          "https://github.com/anis-dj-57",
+          "GitHub",
+          "Profil GitHub (@anis-dj-57)",
+          true
+        ));
+
+        for (const item of ROOT_ITEMS) {
+          tbody.appendChild(createRow("\uD83D\uDCC1", item.name, `#${item.id}`, item.type, item.desc, false));
+        }
+      }
+    }
+
+    window.addEventListener("hashchange", render);
+    render();
+  </script>
+</body>
+</html>
